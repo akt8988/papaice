@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>アイスやさん バーコードシート</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "Hiragino Maru Gothic ProN", "M PLUS Rounded 1c", "Yu Gothic UI", "Meiryo UI", sans-serif; background: #f3efe4; color: #37332b; }
+.note { max-width: 190mm; margin: 14px auto; background: #fff; border: 2px solid #eedcae; border-radius: 12px; padding: 12px 18px; font-size: 13px; line-height: 1.8; }
+.note b { color: #e2543e; }
+.sheet { width: 190mm; margin: 0 auto 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+.sticker { background: #fff; border: 1.6px dashed #c9bd9d; border-radius: 10px; padding: 5mm 6mm 4mm; text-align: center; page-break-inside: avoid; }
+.sticker .s-head { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.sticker .dot { width: 13px; height: 13px; border-radius: 50%; border: 2px solid rgba(0,0,0,0.08); }
+.sticker .s-name { font-size: 21px; font-weight: 800; letter-spacing: 0.05em; }
+.sticker .s-sub { font-size: 11px; color: #8a8474; font-weight: 700; letter-spacing: 0.22em; margin-top: 1px; }
+.sticker .bc { margin: 3.5mm auto 0; }
+.sticker .s-code { font-family: "Courier New", monospace; font-size: 13px; letter-spacing: 0.42em; text-indent: 0.42em; margin-top: 1.5mm; color: #55503f; }
+@page { size: A4; margin: 10mm; }
+@media print { body { background: #fff; } .note { display: none; } .sheet { width: auto; margin: 0; } }
+</style>
+</head>
+<body>
+<div class="note">
+  <b>バーコードシート（印刷用）</b><br>
+  印刷するときは、倍率 <b>100%（実際のサイズ）</b> にしてください。点線で切り取って、商品の見本や値段カードに貼ります。同じものが2枚ずつあるのは予備です。<br>
+  コードを変えたときは、レジ画面の「せってい」でコードも合わせて変更してください。
+</div>
+<div class="sheet" id="sheet"></div>
+<script>
+var C39 = {
+  '0': 'nnnwwnwnn', '1': 'wnnwnnnnw', '2': 'nnwwnnnnw', '3': 'wnwwnnnnn', '4': 'nnnwwnnnw',
+  '5': 'wnnwwnnnn', '6': 'nnwwwnnnn', '7': 'nnnwnnwnw', '8': 'wnnwnnwnn', '9': 'nnwwnnwnn',
+  'A': 'wnnnnwnnw', 'B': 'nnwnnwnnw', 'C': 'wnwnnwnnn', 'D': 'nnnnwwnnw', 'E': 'wnnnwwnnn',
+  'F': 'nnwnwwnnn', 'G': 'nnnnnwwnw', 'H': 'wnnnnwwnn', 'I': 'nnwnnwwnn', 'J': 'nnnnwwwnn',
+  'K': 'wnnnnnnww', 'L': 'nnwnnnnww', 'M': 'wnwnnnnwn', 'N': 'nnnnwnnww', 'O': 'wnnnwnnwn',
+  'P': 'nnwnwnnwn', 'Q': 'nnnnnnwww', 'R': 'wnnnnnwwn', 'S': 'nnwnnnwwn', 'T': 'nnnnwnwwn',
+  'U': 'wwnnnnnnw', 'V': 'nwwnnnnnw', 'W': 'wwwnnnnnn', 'X': 'nwnnwnnnw', 'Y': 'wwnnwnnnn',
+  'Z': 'nwwnwnnnn', '*': 'nwnnwnwnn', '-': 'nwnnnnnww', '.': 'wwnnnnnwn', ' ': 'nwwnnnwnn',
+  '$': 'nwnwnwnnn', '/': 'nwnwnnnwn', '+': 'nwnnnwnwn', '%': 'nnnwnwnwn'
+};
+function code39SVG(text, height) {
+  var full = '*' + text.toUpperCase() + '*';
+  var unit = 1.6, narrow = unit, wide = unit * 2.6, gap = unit, quiet = 14;
+  var x = quiet, rects = '';
+  for (var i = 0; i < full.length; i++) {
+    var pat = C39[full[i]]; if (!pat) continue;
+    for (var j = 0; j < 9; j++) {
+      var w = pat[j] === 'w' ? wide : narrow;
+      if (j % 2 === 0) rects += '<rect x="' + x.toFixed(1) + '" y="0" width="' + w.toFixed(1) + '" height="' + height + '" fill="#222"/>';
+      x += w;
+    }
+    x += gap;
+  }
+  var totalW = x - gap + quiet;
+  return '<svg class="bc" width="' + totalW.toFixed(0) + '" height="' + height + '" viewBox="0 0 ' + totalW.toFixed(1) + ' ' + height + '">' + rects + '</svg>';
+}
+var ITEMS = [
+  { name: 'バニラ', sub: 'アイスクリーム 1だん', code: 'VANILLA', color: '#e3b008' },
+  { name: 'イチゴ', sub: 'アイスクリーム 1だん', code: 'ICHIGO', color: '#f27ba7' },
+  { name: 'チョコ', sub: 'アイスクリーム 1だん', code: 'CHOCO', color: '#7a4a21' },
+  { name: 'ミント', sub: 'アイスクリーム 1だん', code: 'MINTO', color: '#3fae8a' },
+  { name: 'ソーダ', sub: 'アイスクリーム 1だん', code: 'SODA', color: '#3d9bd1' },
+  { name: 'スペシャル', sub: 'アイスクリーム 1だん', code: 'SPECIAL', color: '#6e3be0' }
+];
+var sheet = document.getElementById('sheet');
+var html = '';
+ITEMS.forEach(function (it) {
+  for (var n = 0; n < 2; n++) {
+    html += '<div class="sticker"><div class="s-head"><span class="dot" style="background:' + it.color + '"></span><span class="s-name">' + it.name + '</span></div>' +
+      '<div class="s-sub">' + it.sub + '</div>' + code39SVG(it.code, 46) +
+      '<div class="s-code">' + it.code + '</div></div>';
+  }
+});
+sheet.innerHTML = html;
+</script>
+</body>
+</html>
