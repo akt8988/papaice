@@ -16,6 +16,8 @@ body { font-family: "Hiragino Maru Gothic ProN", "M PLUS Rounded 1c", "Yu Gothic
 .sticker .s-sub { font-size: 11px; color: #8a8474; font-weight: 700; letter-spacing: 0.22em; margin-top: 1px; }
 .sticker .bc { margin: 3.5mm auto 0; }
 .sticker .s-code { font-family: "Courier New", monospace; font-size: 13px; letter-spacing: 0.42em; text-indent: 0.42em; margin-top: 1.5mm; color: #55503f; }
+.sticker.checkout { border: 2.4px solid #e2543e; background: #fff7f3; }
+.sticker.checkout .s-name { color: #e2543e; }
 @page { size: A4; margin: 10mm; }
 @media print { body { background: #fff; } .note { display: none; } .sheet { width: auto; margin: 0; } }
 </style>
@@ -24,7 +26,7 @@ body { font-family: "Hiragino Maru Gothic ProN", "M PLUS Rounded 1c", "Yu Gothic
 <div class="note">
   <b>バーコードシート（印刷用）</b><br>
   印刷するときは、倍率 <b>100%（実際のサイズ）</b> にしてください。点線で切り取って、商品の見本や値段カードに貼ります。同じものが2枚ずつあるのは予備です。<br>
-  コードを変えたときは、レジ画面の「せってい」でコードも合わせて変更してください。
+  コードを変えたときは、レジ画面の「せってい」でコードも合わせて変更してください。<br>「おかいけい」のバーコードはレジ係の席に置き、最後に読み取ると会計になってレシートの印刷画面が出ます。
 </div>
 <div class="sheet" id="sheet"></div>
 <script>
@@ -61,13 +63,14 @@ var ITEMS = [
   { name: 'チョコ', sub: 'アイスクリーム 1だん', code: 'CHOCO', color: '#7a4a21' },
   { name: 'ミント', sub: 'アイスクリーム 1だん', code: 'MINTO', color: '#3fae8a' },
   { name: 'ソーダ', sub: 'アイスクリーム 1だん', code: 'SODA', color: '#3d9bd1' },
-  { name: 'スペシャル', sub: 'アイスクリーム 1だん', code: 'SPECIAL', color: '#6e3be0' }
+  { name: 'スペシャル', sub: 'アイスクリーム 1だん', code: 'SPECIAL', color: '#6e3be0' },
+  { name: 'おかいけい', sub: 'レシートが でます', code: 'KAKEI', color: '#e2543e', checkout: true }
 ];
 var sheet = document.getElementById('sheet');
 var html = '';
 ITEMS.forEach(function (it) {
   for (var n = 0; n < 2; n++) {
-    html += '<div class="sticker"><div class="s-head"><span class="dot" style="background:' + it.color + '"></span><span class="s-name">' + it.name + '</span></div>' +
+    html += '<div class="sticker' + (it.checkout ? ' checkout' : '') + '"><div class="s-head"><span class="dot" style="background:' + it.color + '"></span><span class="s-name">' + it.name + '</span></div>' +
       '<div class="s-sub">' + it.sub + '</div>' + code39SVG(it.code, 46) +
       '<div class="s-code">' + it.code + '</div></div>';
   }
