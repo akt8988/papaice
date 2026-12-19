@@ -414,8 +414,7 @@ function renderGuide() {
   var done = state.phase === 'paid';
   box.classList.toggle('done', done);
   if (t === 0) {
-    box.innerHTML = '<div class="guide-head"><span class="guide-title">おかねを よういしてね</span></div>' +
-      '<div class="guide-empty">おかいものを すると、ここに おさつが でるよ</div>';
+    box.innerHTML = '<div class="guide-head"><span class="guide-title">おかねを よういしてね</span></div>';
     return;
   }
   var bd = breakdown(t);
@@ -444,8 +443,7 @@ function renderAction() {
   var t = total();
   var h = '';
   if (state.phase === 'idle') {
-    h = '<button class="btn-start" id="startBtn">レジを はじめる</button>' +
-      '<div class="scan-hint">大人の人が おしてから、バーコードを よんでね</div>';
+    h = '<button class="btn-start" id="startBtn">レジを はじめる</button>';
   } else if (state.phase === 'scanning') {
     h = '<button class="btn-kaikei" id="kaikeiBtn"' + (t === 0 ? ' disabled' : '') + '>会計</button>' +
       '<button class="btn-quiet" id="resetBtn">はじめから やりなおす</button>';
