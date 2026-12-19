@@ -195,37 +195,55 @@ header { max-width: 1140px; padding: 0 2px; }
     background-size: 22mm 22mm, 26mm 26mm; background-position: 0 0, 8mm 10mm;
     -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
-.p-head { text-align: center; padding-top: 2mm; }
+.p-head { text-align: center; padding-top: 3.5mm; }
 .p-badge { width: 17mm; height: 17mm; margin: 0 auto; background: #fff; border-radius: 3.6mm; border: 0.7mm solid #35a852; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .p-badge img { width: 16.4mm; height: 16.4mm; object-fit: contain; }
 .p-event { margin-top: 0.7mm; font-weight: 800; font-size: 3.1mm; letter-spacing: 0.35em; text-indent: 0.35em; color: #e2543e; font-family: 'Rounded', "Hiragino Maru Gothic ProN", "Yu Gothic UI", sans-serif; }
-.p-main { display: flex; justify-content: center; margin-top: 3.4mm; }
+.p-main { display: flex; justify-content: center; margin-top: 4.5mm; }
 .p-side { width: 12mm; display: flex; flex-direction: column; justify-content: space-around; align-items: center; padding: 2mm 0; }
 .p-side svg { width: 7.6mm; height: 7.6mm; }
-.p-receipt { width: 62mm; background: #fff; position: relative; padding: 2.2mm 4.5mm 1.6mm; box-shadow: 0 0.6mm 2mm rgba(120,80,0,0.18); font-family: 'Dot', monospace; color: #2b2b2b; }
+.p-receipt { width: 62mm; background: #fff; position: relative; padding: 4mm 4.5mm 3.2mm; box-shadow: 0 0.6mm 2mm rgba(120,80,0,0.18); font-family: 'Dot', monospace; color: #2b2b2b; }
 .p-receipt::before, .p-receipt::after { content: ""; position: absolute; left: 0; right: 0; height: 2.2mm;
   background-image: linear-gradient(45deg, transparent 33.333%, #fff 33.333%, #fff 66.667%, transparent 66.667%), linear-gradient(-45deg, transparent 33.333%, #fff 33.333%, #fff 66.667%, transparent 66.667%);
   background-size: 4.4mm 8.8mm; }
 .p-receipt::before { top: -2.2mm; background-position: 0 -4.4mm; transform: scaleY(-1); }
 .p-receipt::after { bottom: -2.2mm; background-position: 0 0; }
 .p-shop { text-align: center; font-size: 8.8mm; letter-spacing: 0.02em; white-space: nowrap; }
-.p-sub { text-align: center; font-size: 2.9mm; margin-top: 1mm; color: #444; white-space: nowrap; }
-.p-date { text-align: center; font-size: 3.2mm; margin-top: 0.9mm; }
-.p-rule { border-top: 0.45mm dashed #555; margin: 1.25mm 0; }
-.p-receipt table { width: 100%; border-collapse: collapse; font-size: 3.05mm; }
-.p-receipt td { padding: 0.22mm 0; vertical-align: top; }
+.p-sub { text-align: center; font-size: 2.9mm; margin-top: 1.8mm; color: #444; white-space: nowrap; }
+.p-date { text-align: center; font-size: 3.2mm; margin-top: 1.8mm; }
+.p-rule { border-top: 0.45mm dashed #555; margin: 2.4mm 0; }
+.p-receipt table { width: 100%; border-collapse: collapse; font-size: 3.05mm; line-height: 1.55; }
+.p-receipt td { padding: 1mm 0; vertical-align: top; }
 .p-receipt td.p { text-align: right; white-space: nowrap; }
-.p-receipt td .small { font-size: 2.45mm; color: #555; }
-.p-total td { font-size: 4mm; padding-top: 0.5mm; }
-.p-thanks { text-align: center; font-size: 3.2mm; margin-top: 0.5mm; line-height: 1.4; }
-.p-barcode { margin: 1mm auto 0; width: 40mm; height: 5mm;
+.p-receipt td .small { font-size: 2.45mm; color: #555; margin-top: 0.5mm; }
+.p-total td { font-size: 4mm; padding-top: 1.4mm; }
+.p-thanks { text-align: center; font-size: 3.2mm; margin-top: 1.8mm; line-height: 1.65; }
+.p-barcode { margin: 2.4mm auto 0; width: 40mm; height: 6mm;
   background: repeating-linear-gradient(90deg, #222 0 0.6mm, transparent 0.6mm 1.3mm, #222 1.3mm 2.3mm, transparent 2.3mm 3mm, #222 3mm 3.5mm, transparent 3.5mm 4.6mm, #222 4.6mm 5.9mm, transparent 5.9mm 6.5mm, #222 6.5mm 7.1mm, transparent 7.1mm 8.2mm); }
-.p-no { text-align: center; font-size: 2.7mm; margin-top: 0.5mm; letter-spacing: 0.3em; }
+.p-no { text-align: center; font-size: 2.7mm; margin-top: 1.4mm; letter-spacing: 0.3em; }
+.p-compact .p-head { padding-top: 2.2mm; }
+.p-compact .p-main { margin-top: 2.6mm; }
+.p-compact .p-receipt { padding: 2.6mm 4.5mm 1.8mm; }
 .p-compact .p-receipt table { font-size: 2.75mm; }
+.p-compact .p-receipt td { padding: 0.4mm 0; }
 .p-compact .p-receipt td .small { display: none; }
 .p-compact .p-shop { font-size: 8mm; }
-.p-compact .p-thanks { font-size: 2.9mm; line-height: 1.3; }
-.p-compact .p-barcode { height: 4mm; }
+.p-compact .p-sub { margin-top: 1.2mm; }
+.p-compact .p-date { margin-top: 1.2mm; }
+.p-compact .p-rule { margin: 1.3mm 0; }
+.p-compact .p-total td { padding-top: 0.8mm; }
+.p-compact .p-thanks { font-size: 2.9mm; line-height: 1.4; margin-top: 0.9mm; }
+.p-compact .p-barcode { height: 4.5mm; margin-top: 1.2mm; }
+.p-compact .p-no { margin-top: 0.7mm; }
+.p-compact2 .p-receipt { padding: 2.2mm 4.5mm 1.4mm; }
+.p-compact2 .p-receipt td { padding: 0.25mm 0; }
+.p-compact2 .p-rule { margin: 1mm 0; }
+.p-compact2 .p-sub { margin-top: 0.9mm; }
+.p-compact2 .p-date { margin-top: 0.9mm; }
+.p-compact2 .p-total td { padding-top: 0.5mm; }
+.p-compact2 .p-thanks { line-height: 1.35; margin-top: 0.7mm; }
+.p-compact2 .p-barcode { height: 4mm; margin-top: 0.9mm; }
+.p-compact2 .p-no { margin-top: 0.5mm; }
 .p-foot { position: absolute; bottom: 2mm; left: 0; right: 0; text-align: center; font-weight: 800; font-size: 2.8mm; color: #2e7d46; letter-spacing: 0.2em; font-family: 'Rounded', "Hiragino Maru Gothic ProN", "Yu Gothic UI", sans-serif; }
 @media (max-width: 900px) { .main-grid { grid-template-columns: 1fr; } }
 </style>
@@ -517,6 +535,7 @@ function pad2(n) { return (n < 10 ? '0' : '') + n; }
 function fillReceipt() {
   var t = total();
   document.getElementById('printArea').classList.toggle('p-compact', state.order.length >= 4);
+  document.getElementById('printArea').classList.toggle('p-compact2', state.order.length >= 7);
   var now = new Date();
   var w = ['日', '月', '火', '水', '木', '金', '土'][now.getDay()];
   document.getElementById('pDate').textContent = now.getFullYear() + '.' + pad2(now.getMonth() + 1) + '.' + pad2(now.getDate()) + '（' + w + '） ' + pad2(now.getHours()) + ':' + pad2(now.getMinutes());
