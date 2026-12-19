@@ -189,7 +189,7 @@ header { max-width: 1140px; padding: 0 2px; }
 @media print {
   body { background: #fff; padding: 0; }
   body > *:not(#printArea) { display: none !important; }
-  #printArea { display: flex; flex-direction: column; box-sizing: border-box; padding-bottom: 6.5mm; width: 89mm; height: 127mm; position: relative; overflow: hidden;
+  #printArea { display: block; width: 89mm; height: 127mm; position: relative; overflow: hidden;
     background: #fff6df;
     background-image: radial-gradient(#ffd9a0 1.6mm, transparent 1.7mm), radial-gradient(#ffc7d9 1.6mm, transparent 1.7mm);
     background-size: 22mm 22mm, 26mm 26mm; background-position: 0 0, 8mm 10mm;
@@ -199,28 +199,28 @@ header { max-width: 1140px; padding: 0 2px; }
 .p-badge { width: 17mm; height: 17mm; margin: 0 auto; background: #fff; border-radius: 3.6mm; border: 0.7mm solid #35a852; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .p-badge img { width: 16.4mm; height: 16.4mm; object-fit: contain; }
 .p-event { margin-top: 0.7mm; font-weight: 800; font-size: 3.1mm; letter-spacing: 0.35em; text-indent: 0.35em; color: #e2543e; font-family: 'Rounded', "Hiragino Maru Gothic ProN", "Yu Gothic UI", sans-serif; }
-.p-main { display: flex; justify-content: center; margin-top: 4.5mm; flex: 1; min-height: 0; }
+.p-main { display: flex; justify-content: center; margin-top: 4.5mm; }
 .p-side { width: 12mm; display: flex; flex-direction: column; justify-content: space-around; align-items: center; padding: 2mm 0; }
 .p-side svg { width: 7.6mm; height: 7.6mm; }
-.p-receipt { width: 62mm; background: #fff; position: relative; padding: 4mm 4.5mm 3.2mm; display: flex; flex-direction: column; box-shadow: 0 0.6mm 2mm rgba(120,80,0,0.18); font-family: 'Dot', monospace; color: #2b2b2b; }
+.p-receipt { width: 62mm; background: #fff; position: relative; padding: 3mm 4.5mm 2.2mm; display: flex; flex-direction: column; min-height: 82mm; box-shadow: 0 0.6mm 2mm rgba(120,80,0,0.18); font-family: 'Dot', monospace; color: #2b2b2b; }
 .p-receipt::before, .p-receipt::after { content: ""; position: absolute; left: 0; right: 0; height: 2.2mm;
   background-image: linear-gradient(45deg, transparent 33.333%, #fff 33.333%, #fff 66.667%, transparent 66.667%), linear-gradient(-45deg, transparent 33.333%, #fff 33.333%, #fff 66.667%, transparent 66.667%);
   background-size: 4.4mm 8.8mm; }
 .p-receipt::before { top: -2.2mm; background-position: 0 -4.4mm; transform: scaleY(-1); }
 .p-receipt::after { display: none; }
 .p-shop { text-align: center; font-size: 8.8mm; letter-spacing: 0.02em; white-space: nowrap; }
-.p-sub { text-align: center; font-size: 2.9mm; margin-top: 1.8mm; color: #444; white-space: nowrap; }
-.p-date { text-align: center; font-size: 3.2mm; margin-top: 1.8mm; }
-.p-rule { border-top: 0.45mm dashed #555; margin: 2.4mm 0; }
+.p-sub { text-align: center; font-size: 2.9mm; margin-top: 1.3mm; color: #444; white-space: nowrap; }
+.p-date { text-align: center; font-size: 3.2mm; margin-top: 1.3mm; }
+.p-rule { border-top: 0.45mm dashed #555; margin: 1.7mm 0; }
 .p-receipt table { width: 100%; border-collapse: collapse; font-size: 3.05mm; line-height: 1.55; }
-.p-receipt td { padding: 1mm 0; vertical-align: top; }
+.p-receipt td { padding: 0.55mm 0; vertical-align: top; }
 .p-receipt td.p { text-align: right; white-space: nowrap; }
 .p-receipt td .small { font-size: 2.45mm; color: #555; margin-top: 0.5mm; }
-.p-total td { font-size: 4mm; padding-top: 1.4mm; }
-.p-thanks { text-align: center; font-size: 3.2mm; margin-top: auto; padding-top: 1.8mm; line-height: 1.65; }
-.p-barcode { margin: 2.4mm auto 0; width: 40mm; height: 6mm;
+.p-total td { font-size: 4mm; padding-top: 1.1mm; font-weight: 700; }
+.p-thanks { text-align: center; font-size: 3.2mm; margin-top: auto; padding-top: 1.4mm; line-height: 1.55; }
+.p-barcode { margin: 1.8mm auto 0; width: 40mm; height: 5.5mm;
   background: repeating-linear-gradient(90deg, #222 0 0.6mm, transparent 0.6mm 1.3mm, #222 1.3mm 2.3mm, transparent 2.3mm 3mm, #222 3mm 3.5mm, transparent 3.5mm 4.6mm, #222 4.6mm 5.9mm, transparent 5.9mm 6.5mm, #222 6.5mm 7.1mm, transparent 7.1mm 8.2mm); }
-.p-no { text-align: center; font-size: 2.7mm; margin-top: 1.4mm; letter-spacing: 0.3em; }
+.p-no { text-align: center; font-size: 2.7mm; margin-top: 1.1mm; letter-spacing: 0.3em; }
 .p-compact .p-head { padding-top: 2.2mm; }
 .p-compact .p-main { margin-top: 2.6mm; }
 .p-compact .p-receipt { padding: 2.6mm 4.5mm 1.8mm; }
@@ -314,10 +314,10 @@ header { max-width: 1140px; padding: 0 2px; }
       <div class="p-no" id="pNo"></div>
     </div>
     <div class="p-side">
-      <svg viewBox="0 0 48 48"><path d="M27 14 C30 6 38 4 42 5 C41 12 35 17 28 17" fill="none" stroke="#35a852" stroke-width="3"/><circle cx="17" cy="30" r="9" fill="#e2543e"/><circle cx="33" cy="34" r="8" fill="#d63a26"/></svg>
+      <svg viewBox="0 0 48 48"><path d="M24 43 C15 36 9.5 28.5 9.5 20.5 C9.5 14.5 14 11.5 19 12.5 L24 14.5 L29 12.5 C34 11.5 38.5 14.5 38.5 20.5 C38.5 28.5 33 36 24 43Z" fill="#ef476f"/><path d="M24 14 C22 8.5 17 6 12.5 6.5 C14.5 11 18.5 13.5 24 14 C29.5 13.5 33.5 11 35.5 6.5 C31 6 26 8.5 24 14Z" fill="#35a852"/><g fill="#ffe0ea"><ellipse cx="18" cy="22" rx="1.3" ry="2.1"/><ellipse cx="24" cy="25.5" rx="1.3" ry="2.1"/><ellipse cx="30" cy="22" rx="1.3" ry="2.1"/><ellipse cx="20.5" cy="31.5" rx="1.3" ry="2.1"/><ellipse cx="27.5" cy="31.5" rx="1.3" ry="2.1"/></g></svg>
       <svg viewBox="0 0 48 48"><path d="M13 18 L24 42 L35 18 Z" fill="#e8a34f"/><ellipse cx="24" cy="15" rx="12" ry="9" fill="#fff3d6"/><ellipse cx="24" cy="10" rx="8" ry="6" fill="#a8ddb5"/></svg>
       <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" fill="#ffd93c"/><circle cx="18" cy="21" r="2.4" fill="#2b2b2b"/><circle cx="30" cy="21" r="2.4" fill="#2b2b2b"/><path d="M16 29 C19 33 29 33 32 29" fill="none" stroke="#2b2b2b" stroke-width="2.6" stroke-linecap="round"/><circle cx="11" cy="27" r="3" fill="#ffb3c1"/><circle cx="37" cy="27" r="3" fill="#ffb3c1"/></svg>
-      <svg viewBox="0 0 48 48"><path d="M20 6 L20 30" stroke="#8a5a2b" stroke-width="3.4" stroke-linecap="round"/><ellipse cx="20" cy="36" rx="6" ry="7" fill="#c98d54"/><path d="M34 3 L34 24 C34 29 29 29 29 24 L29 8 L42 5 L42 21" fill="none" stroke="#5b8def" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="28" cy="29" r="5" fill="#5b8def"/><circle cx="41" cy="26" r="5" fill="#5b8def"/></svg>
+      <svg viewBox="0 0 48 48"><path d="M31 3 L37 19" stroke="#ef476f" stroke-width="3.6" stroke-linecap="round"/><path d="M13 13 L35 13 L32 43 L16 43 Z" fill="#dff4ff"/><path d="M14.6 21 L33.4 21 L32 43 L16 43 Z" fill="#4db2e8"/><g fill="#eaf8ff"><circle cx="21" cy="29" r="1.9"/><circle cx="27.5" cy="34.5" r="1.6"/><circle cx="25" cy="25" r="1.3"/></g><path d="M13 13 L35 13" stroke="#3d9bd1" stroke-width="2.6" stroke-linecap="round"/></svg>
     </div>
   </div>
   <div class="p-foot">かごはら わかたけ ようちえん</div>
