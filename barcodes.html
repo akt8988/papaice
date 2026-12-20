@@ -58,21 +58,21 @@ function code39SVG(text, height) {
   return '<svg class="bc" width="' + totalW.toFixed(0) + '" height="' + height + '" viewBox="0 0 ' + totalW.toFixed(1) + ' ' + height + '">' + rects + '</svg>';
 }
 var ITEMS = [
-  { name: 'バニラ', sub: 'アイスクリーム 1だん', code: 'VANILLA', color: '#e3b008' },
-  { name: 'イチゴ', sub: 'アイスクリーム 1だん', code: 'ICHIGO', color: '#f27ba7' },
-  { name: 'チョコ', sub: 'アイスクリーム 1だん', code: 'CHOCO', color: '#7a4a21' },
-  { name: 'ミント', sub: 'アイスクリーム 1だん', code: 'MINTO', color: '#3fae8a' },
-  { name: 'ソーダ', sub: 'アイスクリーム 1だん', code: 'SODA', color: '#3d9bd1' },
-  { name: 'スペシャル', sub: 'アイスクリーム 1だん', code: 'SPECIAL', color: '#6e3be0' },
-  { name: 'おかいけい', sub: 'レシートが でます', code: 'KAKEI', color: '#e2543e', checkout: true }
+  { name: 'バニラ', sub: 'アイスクリーム 1だん', code: '101', color: '#ffdd33' },
+  { name: 'イチゴ', sub: 'アイスクリーム 1だん', code: '102', color: '#f27ba7' },
+  { name: 'チョコ', sub: 'アイスクリーム 1だん', code: '103', color: '#7a4a21' },
+  { name: 'ミント', sub: 'アイスクリーム 1だん', code: '104', color: '#3fae8a' },
+  { name: 'ソーダ', sub: 'アイスクリーム 1だん', code: '105', color: '#3d9bd1' },
+  { name: 'スペシャル', sub: 'アイスクリーム 1だん', code: '106', color: '#6e3be0' },
+  { name: 'おかいけい', sub: 'レシートが でます', code: '999', color: '#e2543e', checkout: true }
 ];
 var sheet = document.getElementById('sheet');
 var html = '';
 ITEMS.forEach(function (it) {
   for (var n = 0; n < 2; n++) {
     html += '<div class="sticker' + (it.checkout ? ' checkout' : '') + '"><div class="s-head"><span class="dot" style="background:' + it.color + '"></span><span class="s-name">' + it.name + '</span></div>' +
-      '<div class="s-sub">' + it.sub + '</div>' + code39SVG(it.code, 46) +
-      '<div class="s-code">' + it.code + '</div></div>';
+      (it.checkout ? '<div class="s-sub">' + it.sub + '</div>' : '') + code39SVG(it.code, 46) +
+      '</div>';
   }
 });
 sheet.innerHTML = html;
